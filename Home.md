@@ -11,7 +11,7 @@ The goal of this library is to create easy-to-use library for anyone who might n
 
 Here are some handy features: 
 
-* **[Automatic alivetest requests](Alivetest%20Requests)** - Are automatically sent for all requests where it is required (Search and Navigation). You no longer need to think about sending alivetests.
+* **[Alivetest requests](Alivetest%20Requests)** - Are automatically sent for all requests where it is required (Search and Navigation). You no longer need to think about sending alivetests.
 * **[Parameter handling](Parameter%20handling)** and validation. We are using [Valitron](https://github.com/vlucas/valitron) for validating parameter and configuration values.
 * **[Request objects](Request%20objects)** allow easy setting of query parameters.
 * **[Response objects](Response%20objects)** allow easy access to response data.
