@@ -1,6 +1,6 @@
 ## Description
 
-An alivetest is part of the [Fallback mechanism](https://docs.findologic.com/doku.php?id=integration_documentation:checklist#fallback_mechanism). If the alivetest returns `alive`, a search request can be sent to FINDOLOGIC. Otherwise the search request should be handled by the shops conventional search. If the returned status code is something else than 200, the shops conventional search should also be used instead of the FINDOLOGIC search.
+An alivetest is part of the [Fallback mechanism](https://docs.findologic.com/doku.php?id=integration_documentation:request#fallback_mechanism). If the alivetest returns `alive`, a search request can be sent to FINDOLOGIC. Otherwise the search request should be handled by the shops conventional search. If the returned status code is something else than 200, the shops conventional search should also be used instead of the FINDOLOGIC search.
 
 ## Implementation
 
