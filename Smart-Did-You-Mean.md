@@ -1,4 +1,4 @@
-This article is still WIP.
+> This article contains development features and is still work in progress. Some information may be missing.
 
 ## Description
 
