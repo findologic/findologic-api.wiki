@@ -26,6 +26,8 @@ $searchRequest
 
 ## Available Setters/Adders
 
+Please note that some URLs may not be 100% accurate for simplicity.
+
 ### `setShopkey($value)`
 
 * **Required for:** *none*[*](#notes)
@@ -148,6 +150,157 @@ $suggestionRequest->setCount(21);
 $suggestionRequest = new SuggestRequestBuilder();
 $suggestionRequest->addGroup('Foo')->addGroup('Bar');
 // Results in https://service.findologic.com/?group[0]=Foo&group[1]=Bar
+
+// ...send request...
+```
+
+### `addIndividualParam($key, $value, $method)`
+
+* **Required for:** *none*
+* **Parameters:**
+  * `$key: string` String containing the parameter key.
+  * `$value: mixed` Mixed value containing the parameter value.
+  * `$method: string` To add the value use `RequestBuilder::ADD_VALUE` and to set the value use `RequestBuilder::SET_VALUE`.
+* **Available for:**
+  * SearchRequestBuilder
+  * NavigationRequestBuilder
+  * SuggestionRequestBuilder
+* **Description:** Adds an own param to the parameter list. This can be useful if you want to put some special key value pairs to get a different response from FINDOLOGIC. Using this method is not recommended, as no validation takes place. If you think any parameter is missing for doing FINDOLOGIC requests, please create an issue before using this method.
+
+#### Usage
+
+```php
+//  ...initialization...
+
+$suggestionRequest = new SuggestRequestBuilder();
+$suggestionRequest->addIndividualParam('Foo', 'Bar', RequestBuilder::SET_VALUE)
+    ->addIndividualParam('Foo', 'Bar', RequestBuilder::ADD_VALUE);
+// Results in https://service.findologic.com/?Foo[0]=Bar&Foo[1]=Bar
+
+// ...send request...
+```
+
+### `setUserIp($value)`
+
+* **Required for:**
+  * SearchRequestBuilder
+  * NavigationRequestBuilder
+* **Parameters:**
+  * `$value: string` String containing the user's IP address.
+* **Available for:**
+  * SearchRequestBuilder
+  * NavigationRequestBuilder
+* **Description:** Sets the `userip` param. It is used for billing and for the user identifier.
+* [FINDOLOGIC Documentation](https://docs.findologic.com/doku.php?id=integration_documentation:request#required_parameters) for this parameter.
+
+#### Usage
+
+```php
+//  ...initialization...
+
+$searchRequest = new SearchRequestBuilder();
+$searchRequest->setUserIp('127.0.0.1');
+// Results in https://service.findologic.com/?userip=127.0.0.1
+
+// ...send request...
+```
+
+### `setReferer($value)`
+
+* **Required for:**
+  * SearchRequestBuilder
+  * NavigationRequestBuilder
+* **Parameters:**
+  * `$value: string` String containing the user's referer address.
+* **Available for:**
+  * SearchRequestBuilder
+  * NavigationRequestBuilder
+* **Description:** Sets the `referer` param. It is used to determine on which page a search was fired.
+* [FINDOLOGIC Documentation](https://docs.findologic.com/doku.php?id=integration_documentation:request#required_parameters) for this parameter.
+
+#### Usage
+
+```php
+//  ...initialization...
+
+$searchRequest = new SearchRequestBuilder();
+$searchRequest->setReferer('https://blubbergurken.io/sale');
+// Results in https://service.findologic.com/?referer=https%3A%2F%2Fblubbergurken.io%2Fsale
+
+// ...send request...
+```
+
+### `setRevision($value)`
+
+* **Required for:**
+  * SearchRequestBuilder
+  * NavigationRequestBuilder
+* **Parameters:**
+  * `$value: string` String containing the version number of your API wrapper.
+* **Available for:**
+  * SearchRequestBuilder
+  * NavigationRequestBuilder
+* **Description:** Sets the `revision` param. It is used to identify the version of the plugin. Can be set to 1.0.0 if you are not sure which value should be passed to the API.
+* [FINDOLOGIC Documentation](https://docs.findologic.com/doku.php?id=integration_documentation:request#required_parameters) for this parameter.
+
+#### Usage
+
+```php
+//  ...initialization...
+
+$searchRequest = new SearchRequestBuilder();
+$searchRequest->setRevision('8.2.1');
+// Results in https://service.findologic.com/?revision=8.2.1
+
+// ...send request...
+```
+
+### `addAttribute($filterName, $value, $specifier)`
+
+* **Required for:** *none*
+* **Parameters:**
+  * `$filterName: string` String containing the chosen filter name.
+  * `$value: mixed` Mixed value containing the chosen filter value.
+  * `$specifier: null|string` Optional string that is used for sliders such as price. Can be either 'min' or 'max'.
+* **Available for:**
+  * SearchRequestBuilder
+  * NavigationRequestBuilder
+* **Description:** Adds the `attrib` param. It is used to filter the search results.
+* [FINDOLOGIC Documentation](https://docs.findologic.com/doku.php?id=integration_documentation:request#search_parameter) for this parameter.
+
+#### Usage
+
+```php
+//  ...initialization...
+
+$searchRequest = new SearchRequestBuilder();
+$searchRequest->addAttribute('cat', 'Men')
+    ->addAttribute('price', 5.0, 'min')
+    ->addAttribute('price', 10.71, 'max');
+// Results in https://service.findologic.com/?attrib[cat][0]=Men&attrib['price']['min']=5.0&attrib['price']['max']=10.71
+
+// ...send request...
+```
+
+### `setOrder($value)`
+
+* **Required for:** *none*
+* **Parameters:**
+  * `$value: string` String that contains the order how the results should be ordered.
+* **Available for:**
+  * SearchRequestBuilder
+  * NavigationRequestBuilder
+* **Description:** Sets the `order` param. It is used to set the order of the products. Please use the given OrderType for setting this value. E.g. OrderType::RELEVANCE for the FINDOLOGIC relevance.
+* [FINDOLOGIC Documentation](https://docs.findologic.com/doku.php?id=integration_documentation:request#search_parameter) for this parameter.
+
+#### Usage
+
+```php
+//  ...initialization...
+
+$searchRequest = new SearchRequestBuilder();
+$searchRequest->setOrder(OrderType::TOP_SELLERS_FIRST);
+// Results in https://service.findologic.com/?order=salesfrequency%20DESC
 
 // ...send request...
 ```
