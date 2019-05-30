@@ -26,7 +26,7 @@ $searchRequest
 
 ## Available Setters/Adders
 
-Please note that some URLs may not be 100% accurate for simplicity.
+Please note that some URLs may not be 100% accurate to keep the examples as simple as possible.
 
 ### `setShopkey($value)`
 
