@@ -1,5 +1,3 @@
-> This article contains development features that are not yet available in the `master` branch. Some information may still change or can't be found in this article at all.
-
 ## Description
 
 Usually parameters are manually parsed and validated, just to be later put together to an string that contains the URL with query parameters. With this library everything regarding the setting of parameters is abstracted into own functions.
