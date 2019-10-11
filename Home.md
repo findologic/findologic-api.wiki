@@ -25,4 +25,4 @@ Miss a key feature in this list? Feel free to create an issue or a PR if you fin
 * PHP >= 5.6
 * [Composer](https://getcomposer.org/)
 
-If you have composer installed, you simply can run `composer require thekeymaster/findologic-api` to get the latest version.
+If you have composer installed, you simply can run `composer require findologic/findologic-api` to get the latest version.
