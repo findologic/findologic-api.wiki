@@ -6,7 +6,7 @@
 ## Introduction
 Welcome to Wiki for this repo!
 
-The goal of this library is to create easy-to-use library for anyone who might need one. This fully object oriented library is a wrapper for the FINDOLOGIC API. This means you can easily send requests with a **Client** which will send your **RequestBuilders** and mapping them to **Response** objects.
+The goal of this library is to create easy-to-use library for anyone who might need one. This fully object oriented library is a wrapper for the FINDOLOGIC API. This means you can easily send requests with a **Client** which will send your **Requests** and mapping them to **Response** objects.
 
 Here are some handy features: 
 
