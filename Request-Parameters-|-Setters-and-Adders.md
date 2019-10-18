@@ -13,7 +13,7 @@ All available Setters/Adders can be [found below](#available-settersadders).
 ```php
 //  ...initialization...
 
-$searchRequest = new SearchRequestBuilder();
+$searchRequest = new SearchRequest();
 $searchRequest
     ->setQuery('shirt')
     ->addAttribute('Color', 'Blue')
@@ -32,9 +32,9 @@ Please note that some URLs may not be 100% accurate to keep the examples as simp
 * **Parameters:**
   * `$value: string` String containing a valid shopkey, uppercased.
 * **Available for:**
-  * SearchRequestBuilder
-  * NavigationRequestBuilder
-  * SuggestionRequestBuilder
+  * SearchRequest
+  * NavigationRequest
+  * SuggestionRequest
 * **Description:** Sets the `shopkey` param. It is used to determine the service. The shopkey param is set by default (from the provided config). Only override this param if you are 100% sure you know what you're doing.
 * [FINDOLOGIC Documentation](https://docs.findologic.com/doku.php?id=integration_documentation:request#required_parameters) for this parameter.
 
@@ -43,7 +43,7 @@ Please note that some URLs may not be 100% accurate to keep the examples as simp
 ```php
 //  ...initialization...
 
-$searchRequest = new SearchRequestBuilder();
+$searchRequest = new SearchRequest();
 $searchRequest->setShopkey('AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA');
 // Results in https://service.findologic.com/?shopkey=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 
@@ -53,15 +53,15 @@ $searchRequest->setShopkey('AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA');
 ### `setShopUrl($value)`
 
 * **Required for:**
-  * SearchRequestBuilder
-  * NavigationRequestBuilder
-  * SuggestionRequestBuilder
+  * SearchRequest
+  * NavigationRequest
+  * SuggestionRequest
 * **Parameters:**
   * `$value: string` String containing the shop's URL.
 * **Available for:**
-  * SearchRequestBuilder
-  * NavigationRequestBuilder
-  * SuggestionRequestBuilder
+  * SearchRequest
+  * NavigationRequest
+  * SuggestionRequest
 * **Description:** Sets the `shopurl` param. It is used to determine the service's url.
 * [FINDOLOGIC Documentation](https://docs.findologic.com/doku.php?id=integration_documentation:request#required_parameters) for this parameter.
 
@@ -70,7 +70,7 @@ $searchRequest->setShopkey('AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA');
 ```php
 //  ...initialization...
 
-$searchRequest = new SearchRequestBuilder();
+$searchRequest = new SearchRequest();
 $searchRequest->setShopUrl('www.shop.blubbergurken.io/');
 // Results in https://service.findologic.com/?shopurl=www.shop.blubbergurken.io%2F
 
@@ -80,13 +80,13 @@ $searchRequest->setShopUrl('www.shop.blubbergurken.io/');
 ### `setQuery($value)`
 
 * **Required for:**
-  * SuggestionRequestBuilder
+  * SuggestionRequest
 * **Parameters:**
   * `$value: string` String containing the user's query.
 * **Available for:**
-  * SearchRequestBuilder
-  * NavigationRequestBuilder
-  * SuggestionRequestBuilder
+  * SearchRequest
+  * NavigationRequest
+  * SuggestionRequest
 * **Description:** Sets the `query` param. It is used as search query.
 * [FINDOLOGIC Documentation](https://docs.findologic.com/doku.php?id=integration_documentation:request#search_parameter) for this parameter.
 
@@ -95,7 +95,7 @@ $searchRequest->setShopUrl('www.shop.blubbergurken.io/');
 ```php
 //  ...initialization...
 
-$suggestionRequest = new SuggestRequestBuilder();
+$suggestionRequest = new SearchRequest();
 $suggestionRequest->setQuery('oberlenker');
 // Results in https://service.findologic.com/?query=oberlenker
 
@@ -108,9 +108,9 @@ $suggestionRequest->setQuery('oberlenker');
 * **Parameters:**
   * `$value: int` Integer containing the count.
 * **Available for:**
-  * SearchRequestBuilder
-  * NavigationRequestBuilder
-  * SuggestionRequestBuilder
+  * SearchRequest
+  * NavigationRequest
+  * SuggestionRequest
 * **Description:** Sets the `count` param. It is used to set the number of products that should be displayed.
 * [FINDOLOGIC Documentation](https://docs.findologic.com/doku.php?id=integration_documentation:request#limiting_paging_parameters) for this parameter.
 
@@ -119,7 +119,7 @@ $suggestionRequest->setQuery('oberlenker');
 ```php
 //  ...initialization...
 
-$suggestionRequest = new SuggestRequestBuilder();
+$suggestionRequest = new SuggestRequest();
 $suggestionRequest->setCount(21);
 // Results in https://service.findologic.com/?count=21
 
@@ -132,9 +132,9 @@ $suggestionRequest->setCount(21);
 * **Parameters:**
   * `$value: string` String containing the user's group (not usergroup).
 * **Available for:**
-  * SearchRequestBuilder
-  * NavigationRequestBuilder
-  * SuggestionRequestBuilder
+  * SearchRequest
+  * NavigationRequest
+  * SuggestionRequest
 * **Description:** Adds the `group` param. It is used to show only products for one or more specific groups.
 * FINDOLOGIC Documentation
   * [Search/Navigation](https://docs.findologic.com/doku.php?id=integration_documentation:request#limiting_paging_parameters)
@@ -145,7 +145,7 @@ $suggestionRequest->setCount(21);
 ```php
 //  ...initialization...
 
-$suggestionRequest = new SuggestRequestBuilder();
+$suggestionRequest = new SuggestRequest();
 $suggestionRequest->addGroup('Foo')->addGroup('Bar');
 // Results in https://service.findologic.com/?group[0]=Foo&group[1]=Bar
 
@@ -158,11 +158,11 @@ $suggestionRequest->addGroup('Foo')->addGroup('Bar');
 * **Parameters:**
   * `$key: string` String containing the parameter key.
   * `$value: mixed` Mixed value containing the parameter value.
-  * `$method: string` To add the value use `RequestBuilder::ADD_VALUE` and to set the value use `RequestBuilder::SET_VALUE`.
+  * `$method: string` To add the value use `Request::ADD_VALUE` and to set the value use `Request::SET_VALUE`.
 * **Available for:**
-  * SearchRequestBuilder
-  * NavigationRequestBuilder
-  * SuggestionRequestBuilder
+  * SearchRequest
+  * NavigationRequest
+  * SuggestionRequest
 * **Description:** Adds an own param to the parameter list. This can be useful if you want to put some special key value pairs to get a different response from FINDOLOGIC. Using this method is not recommended, as no validation takes place. If you think any parameter is missing for doing FINDOLOGIC requests, please create an issue before using this method.
 
 #### Usage
@@ -170,9 +170,9 @@ $suggestionRequest->addGroup('Foo')->addGroup('Bar');
 ```php
 //  ...initialization...
 
-$suggestionRequest = new SuggestRequestBuilder();
-$suggestionRequest->addIndividualParam('Foo', 'Bar', RequestBuilder::SET_VALUE)
-    ->addIndividualParam('Foo', 'Bar', RequestBuilder::ADD_VALUE);
+$suggestionRequest = new SuggestRequest();
+$suggestionRequest->addIndividualParam('Foo', 'Bar', Request::SET_VALUE)
+    ->addIndividualParam('Foo', 'Bar', Request::ADD_VALUE);
 // Results in https://service.findologic.com/?Foo[0]=Bar&Foo[1]=Bar
 
 // ...send request...
@@ -181,13 +181,13 @@ $suggestionRequest->addIndividualParam('Foo', 'Bar', RequestBuilder::SET_VALUE)
 ### `setUserIp($value)`
 
 * **Required for:**
-  * SearchRequestBuilder
-  * NavigationRequestBuilder
+  * SearchRequest
+  * NavigationRequest
 * **Parameters:**
   * `$value: string` String containing the user's IP address.
 * **Available for:**
-  * SearchRequestBuilder
-  * NavigationRequestBuilder
+  * SearchRequest
+  * NavigationRequest
 * **Description:** Sets the `userip` param. It is used for billing and for the user identifier.
 * [FINDOLOGIC Documentation](https://docs.findologic.com/doku.php?id=integration_documentation:request#required_parameters) for this parameter.
 
@@ -196,7 +196,7 @@ $suggestionRequest->addIndividualParam('Foo', 'Bar', RequestBuilder::SET_VALUE)
 ```php
 //  ...initialization...
 
-$searchRequest = new SearchRequestBuilder();
+$searchRequest = new SearchRequest();
 $searchRequest->setUserIp('127.0.0.1');
 // Results in https://service.findologic.com/?userip=127.0.0.1
 
@@ -206,13 +206,13 @@ $searchRequest->setUserIp('127.0.0.1');
 ### `setReferer($value)`
 
 * **Required for:**
-  * SearchRequestBuilder
-  * NavigationRequestBuilder
+  * SearchRequest
+  * NavigationRequest
 * **Parameters:**
   * `$value: string` String containing the user's referer address.
 * **Available for:**
-  * SearchRequestBuilder
-  * NavigationRequestBuilder
+  * SearchRequest
+  * NavigationRequest
 * **Description:** Sets the `referer` param. It is used to determine on which page a search was fired.
 * [FINDOLOGIC Documentation](https://docs.findologic.com/doku.php?id=integration_documentation:request#required_parameters) for this parameter.
 
@@ -221,7 +221,7 @@ $searchRequest->setUserIp('127.0.0.1');
 ```php
 //  ...initialization...
 
-$searchRequest = new SearchRequestBuilder();
+$searchRequest = new SearchRequest();
 $searchRequest->setReferer('https://blubbergurken.io/sale');
 // Results in https://service.findologic.com/?referer=https%3A%2F%2Fblubbergurken.io%2Fsale
 
@@ -231,13 +231,13 @@ $searchRequest->setReferer('https://blubbergurken.io/sale');
 ### `setRevision($value)`
 
 * **Required for:**
-  * SearchRequestBuilder
-  * NavigationRequestBuilder
+  * SearchRequest
+  * NavigationRequest
 * **Parameters:**
   * `$value: string` String containing the version number of your API wrapper.
 * **Available for:**
-  * SearchRequestBuilder
-  * NavigationRequestBuilder
+  * SearchRequest
+  * NavigationRequest
 * **Description:** Sets the `revision` param. It is used to identify the version of the plugin. Can be set to 1.0.0 if you are not sure which value should be passed to the API.
 * [FINDOLOGIC Documentation](https://docs.findologic.com/doku.php?id=integration_documentation:request#required_parameters) for this parameter.
 
@@ -246,7 +246,7 @@ $searchRequest->setReferer('https://blubbergurken.io/sale');
 ```php
 //  ...initialization...
 
-$searchRequest = new SearchRequestBuilder();
+$searchRequest = new SearchRequest();
 $searchRequest->setRevision('8.2.1');
 // Results in https://service.findologic.com/?revision=8.2.1
 
@@ -261,8 +261,8 @@ $searchRequest->setRevision('8.2.1');
   * `$value: mixed` Mixed value containing the chosen filter value.
   * `$specifier: null|string` Optional string that is used for sliders such as price. Can be either 'min' or 'max'.
 * **Available for:**
-  * SearchRequestBuilder
-  * NavigationRequestBuilder
+  * SearchRequest
+  * NavigationRequest
 * **Description:** Adds the `attrib` param. It is used to filter the search results.
 * [FINDOLOGIC Documentation](https://docs.findologic.com/doku.php?id=integration_documentation:request#search_parameter) for this parameter.
 
@@ -271,7 +271,7 @@ $searchRequest->setRevision('8.2.1');
 ```php
 //  ...initialization...
 
-$searchRequest = new SearchRequestBuilder();
+$searchRequest = new SearchRequest();
 $searchRequest->addAttribute('cat', 'Men')
     ->addAttribute('price', 5.0, 'min')
     ->addAttribute('price', 10.71, 'max');
@@ -286,8 +286,8 @@ $searchRequest->addAttribute('cat', 'Men')
 * **Parameters:**
   * `$value: string` String that contains the order how the results should be ordered.
 * **Available for:**
-  * SearchRequestBuilder
-  * NavigationRequestBuilder
+  * SearchRequest
+  * NavigationRequest
 * **Description:** Sets the `order` param. It is used to set the order of the products. Please use the given OrderType for setting this value. E.g. OrderType::RELEVANCE for the FINDOLOGIC relevance.
 * [FINDOLOGIC Documentation](https://docs.findologic.com/doku.php?id=integration_documentation:request#search_parameter) for this parameter.
 
@@ -296,7 +296,7 @@ $searchRequest->addAttribute('cat', 'Men')
 ```php
 //  ...initialization...
 
-$searchRequest = new SearchRequestBuilder();
+$searchRequest = new SearchRequest();
 $searchRequest->setOrder(OrderType::TOP_SELLERS_FIRST);
 // Results in https://service.findologic.com/?order=salesfrequency%20DESC
 
@@ -309,8 +309,8 @@ $searchRequest->setOrder(OrderType::TOP_SELLERS_FIRST);
 * **Parameters:**
   * `$value: string` String value containing the property that should be returned additional to the response.
 * **Available for:**
-  * SearchRequestBuilder
-  * NavigationRequestBuilder
+  * SearchRequest
+  * NavigationRequest
 * **Description:** Adds the `properties` param. If set the response will display additional data that was exported in this column.
 * [FINDOLOGIC Documentation](https://docs.findologic.com/doku.php?id=integration_documentation:request#search_parameter) for this parameter.
 
@@ -319,7 +319,7 @@ $searchRequest->setOrder(OrderType::TOP_SELLERS_FIRST);
 ```php
 //  ...initialization...
 
-$searchRequest = new SearchRequestBuilder();
+$searchRequest = new SearchRequest();
 $searchRequest->addProperty('ordernumber')
     ->addAttribute('extraColumn');
 // Results in https://service.findologic.com/?properties[0]=ordernumber&properties[1]=extraColumn
@@ -335,8 +335,8 @@ $searchRequest->addProperty('ordernumber')
   * `$value: string` String value containing the filter that should be pushed.
   * `$factor: string` Float value containing the factor of how much the filter should be pushed.
 * **Available for:**
-  * SearchRequestBuilder
-  * NavigationRequestBuilder
+  * SearchRequest
+  * NavigationRequest
 * **Description:** Adds the `pushAttrib` param. It is used to push products based on their attributes and the factor.
 * [FINDOLOGIC Documentation](https://docs.findologic.com/doku.php?id=integration_documentation:request#search_parameter) for this parameter.
 
@@ -345,7 +345,7 @@ $searchRequest->addProperty('ordernumber')
 ```php
 //  ...initialization...
 
-$searchRequest = new SearchRequestBuilder();
+$searchRequest = new SearchRequest();
 $searchRequest->addPushAttrib('Color', 'Black', 2.1)
     ->addPushAttrib('cat', 'Men', 1.3)
     ->addPushAttrib('vendor', 'Nike', 2.4);
@@ -360,8 +360,8 @@ $searchRequest->addPushAttrib('Color', 'Black', 2.1)
 * **Parameters:**
   * `$value: int` Integer value containing the first product that should be shown.
 * **Available for:**
-  * SearchRequestBuilder
-  * NavigationRequestBuilder
+  * SearchRequest
+  * NavigationRequest
 * **Description:** Adds the `first` param. It is used for pagination between pages. If your count is for example 20 and you switch to the second page, set this parameter to 20 --> the first product on the next page. Do not set the parameter to 21, because the product listing is 0-based.
 * [FINDOLOGIC Documentation](https://docs.findologic.com/doku.php?id=integration_documentation:request#limiting_paging_parameters) for this parameter.
 
@@ -370,7 +370,7 @@ $searchRequest->addPushAttrib('Color', 'Black', 2.1)
 ```php
 //  ...initialization...
 
-$searchRequest = new SearchRequestBuilder();
+$searchRequest = new SearchRequest();
 $searchRequest->setFirst(20);
 // Results in https://service.findologic.com/?first=20
 
@@ -383,8 +383,8 @@ $searchRequest->setFirst(20);
 * **Parameters:**
   * `$value: string` String value containing ID of the product that should be shown.
 * **Available for:**
-  * SearchRequestBuilder
-  * NavigationRequestBuilder
+  * SearchRequest
+  * NavigationRequest
 * **Description:** Adds the `identifier` param. It is used to display only the item that is given. If this param is set, the query param is being ignored by FINDOLOGIC.
 * [FINDOLOGIC Documentation](https://docs.findologic.com/doku.php?id=integration_documentation:request#limiting_paging_parameters) for this parameter.
 
@@ -393,7 +393,7 @@ $searchRequest->setFirst(20);
 ```php
 //  ...initialization...
 
-$searchRequest = new SearchRequestBuilder();
+$searchRequest = new SearchRequest();
 $searchRequest->setIdentifier('ABCD-1234');
 // Results in https://service.findologic.com/?identifier=ABCD-1234
 
@@ -406,8 +406,8 @@ $searchRequest->setIdentifier('ABCD-1234');
 * **Parameters:**
   * `$value: string` String value containing parameter that should be available in the template.
 * **Available for:**
-  * SearchRequestBuilder
-  * NavigationRequestBuilder
+  * SearchRequest
+  * NavigationRequest
 * **Description:** Adds the `identifier` param. It is used to add given attributes to the template.
 * [FINDOLOGIC Documentation](https://docs.findologic.com/doku.php?id=integration_documentation:request#limiting_paging_parameters) for this parameter.
 
@@ -416,7 +416,7 @@ $searchRequest->setIdentifier('ABCD-1234');
 ```php
 //  ...initialization...
 
-$searchRequest = new SearchRequestBuilder();
+$searchRequest = new SearchRequest();
 $searchRequest->addOutputAttrib('ordernumber')
     ->addOutputAttrib('somethingElse');
 // Results in https://service.findologic.com/?outputAttrib[0]=ordernumber&outputAttrib[1]=somethingElse
@@ -430,8 +430,8 @@ $searchRequest->addOutputAttrib('ordernumber')
 * **Parameters:**
   * *none*
 * **Available for:**
-  * SearchRequestBuilder
-  * NavigationRequestBuilder
+  * SearchRequest
+  * NavigationRequest
 * **Description:** Adds the `forceOriginalQuery` param. It is used for Smart Did-You-Mean. If called, the Smart Did-You-Mean functionality is disabled and the search results are based on the user's query.
 * [FINDOLOGIC Documentation](https://docs.findologic.com/doku.php?id=integration_documentation:response_xml#forced_query) for this parameter.
 
@@ -440,7 +440,7 @@ $searchRequest->addOutputAttrib('ordernumber')
 ```php
 //  ...initialization...
 
-$searchRequest = new SearchRequestBuilder();
+$searchRequest = new SearchRequest();
 $searchRequest->setForceOriginalQuery();
 // Results in https://service.findologic.com/?forceOriginalQuery=1
 
@@ -453,7 +453,7 @@ $searchRequest->setForceOriginalQuery();
 * **Parameters:**
   * `$value: string` String value containing the autocomplete block that should be displayed.
 * **Available for:**
-  * SuggestRequestBuilder
+  * SuggestRequest
 * **Description:** Adds the `autocompleteblocks` param. It allows overriding the blocks that are configured to be displayed in the customer-login. As value use the BlockType class. For example `BlockType::SUGGEST_BLOCK`.
 * [FINDOLOGIC Documentation](https://docs.findologic.com/doku.php?id=smart_suggest_new#request) for this parameter.
 
@@ -462,7 +462,7 @@ $searchRequest->setForceOriginalQuery();
 ```php
 //  ...initialization...
 
-$searchRequest = new SuggestRequestBuilder();
+$searchRequest = new SuggestRequest();
 $searchRequest->addAutocompleteBlocks(BlockType::SUGGEST_BLOCK)
     ->addAutocompleteBlocks(BlockType::CAT_BLOCK)
     ->addAutocompleteBlocks(BlockType::PROMOTION_BLOCK);
@@ -477,7 +477,7 @@ $searchRequest->addAutocompleteBlocks(BlockType::SUGGEST_BLOCK)
 * **Parameters:**
   * `$value: string` String value containing the usergroup hash.
 * **Available for:**
-  * SuggestRequestBuilder
+  * SuggestRequest
 * **Description:** Adds the `usergrouphash` param. It indicates which usergroup's products are used for generating suggestions. This parameter is only relevant in case usergroup information is exported.
 * [FINDOLOGIC Documentation](https://docs.findologic.com/doku.php?id=smart_suggest_new#request) for this parameter.
 
@@ -486,7 +486,7 @@ $searchRequest->addAutocompleteBlocks(BlockType::SUGGEST_BLOCK)
 ```php
 //  ...initialization...
 
-$searchRequest = new SuggestRequestBuilder();
+$searchRequest = new SuggestRequest();
 $searchRequest->setUsergrouphash('IEJvQVhFVlVh');
 // Results in https://service.findologic.com/autocomplete.php?usergrouphash=IEJvQVhFVlVh
 
@@ -499,7 +499,7 @@ $searchRequest->setUsergrouphash('IEJvQVhFVlVh');
 * **Parameters:**
   * `$value: int` Integer value containing the multishop id.
 * **Available for:**
-  * SuggestRequestBuilder
+  * SuggestRequest
 * **Description:** Adds the `multishop_id` param. Required for PlentyMarkets shops. Has no effect for other shop systems.
 * [FINDOLOGIC Documentation](https://docs.findologic.com/doku.php?id=smart_suggest_new#request) for this parameter.
 
@@ -508,7 +508,7 @@ $searchRequest->setUsergrouphash('IEJvQVhFVlVh');
 ```php
 //  ...initialization...
 
-$searchRequest = new SuggestRequestBuilder();
+$searchRequest = new SuggestRequest();
 $searchRequest->setMultishopId(5);
 // Results in https://service.findologic.com/autocomplete.php?multishop_id=5
 
