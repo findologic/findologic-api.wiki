@@ -26,7 +26,7 @@ Any other additional optional parameters that you can set [see here](Config-sett
 ## Sending requests
 
 ```php
-$searchRequest = new SearchRequestBuilder();
+$searchRequest = new SearchRequest();
 $searchRequest
     ->setQuery('shirt') // Users search query
     ->setShopUrl('blubbergurken.de') // Url of the shop
@@ -38,7 +38,7 @@ $searchRequest
 $xmlResponse = $client->send($searchRequest);
 ```
 
-In order to send requests you always need some kind of request builder (in this example a `SearchRequestBuilder`). Based on the request builder you may need some defaults. You can see the minimum defaults for a `SearchRequestBuilder` in the code example above.
+In order to send requests you always need some kind of request builder (in this example a `SearchRequest`). Based on the request builder you may need some defaults. You can see the minimum defaults for a `SearchRequest` in the code example above.
 
 ## Retrieving data (XML 2.0)
 
