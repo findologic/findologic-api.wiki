@@ -206,8 +206,7 @@ $searchRequest->setUserIp('127.0.0.1');
 ### `setReferer($value)`
 
 * **Required for:**
-  * SearchRequest
-  * NavigationRequest
+  * *none*
 * **Parameters:**
   * `$value: string` String containing the user's referer address.
 * **Available for:**
