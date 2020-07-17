@@ -26,3 +26,7 @@ Miss a key feature in this list? Feel free to create an issue or a PR if you fin
 * [Composer](https://getcomposer.org/)
 
 If you have composer installed, you simply can run `composer require findologic/findologic-api` to get the latest version.
+
+## Getting Started
+
+Read about sending and parsing requests in [Getting Started](Getting%20Started).
