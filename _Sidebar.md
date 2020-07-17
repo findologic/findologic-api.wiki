@@ -1,5 +1,5 @@
 * [Homepage](home)
-* [Getting Started / Quick Start](Getting-Started-%7C-Quick-Start)
+* [Getting Started](Getting-Started)
 * Sending Requests
   * [Parameter Handling / Setters and Adders](Request-Parameters-%7C-Setters-and-Adders)
   * [Alivetest Requests](Alivetest-Requests)
